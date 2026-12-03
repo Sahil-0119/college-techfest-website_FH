@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechNova 2026 | College Tech Fest</title>
+<meta name="description" content="TechNova 2026: two days of hackathons, robotics, coding contests and talks at your college.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4FB; --ink:#141A3C; --cobalt:#2B3BFF; --sun:#FFD23F; --mist:#DDE1F3; --white:#fff;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1.5rem}
+section{padding:4.5rem 0}
+
+/* Nav */
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:2px solid var(--ink)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.25rem;max-width:1080px;margin:0 auto}
+.logo{font-family:var(--display);font-weight:800;font-size:1.4rem;text-decoration:none}
+nav ul{display:flex;gap:1.5rem;list-style:none}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--cobalt);text-decoration-thickness:3px}
+.btn{display:inline-block;background:var(--cobalt);color:var(--white);padding:.8rem 1.6rem;border:2px solid var(--ink);border-radius:8px;font-weight:700;text-decoration:none;cursor:pointer;font-size:1rem;font-family:var(--body);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--sun);color:var(--ink)}
+
+/* Hero */
+.hero{padding:4rem 0 3.5rem;background-color:var(--cobalt);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:40px 40px;color:var(--white);border-bottom:2px solid var(--ink)}
+.hero h1{font-size:clamp(3.2rem,12vw,8rem);font-weight:800;margin-bottom:1rem}
+.hero h1 span{display:block;color:var(--sun)}
+.hero p{max-width:34rem;font-size:1.2rem;margin-bottom:2rem}
+.hero .actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.hero .btn{border-color:var(--ink)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;max-width:34rem}
+.countdown div{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:.8rem .4rem;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.countdown strong{display:block;font-family:var(--display);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1}
+.countdown small{font-size:.85rem}
+.when{margin-bottom:.75rem;font-weight:700}
+
+/* Events */
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.tab{font-family:var(--body);font-size:1rem;font-weight:500;padding:.5rem 1.1rem;border:2px solid var(--ink);border-radius:99px;background:var(--white);cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem}
+.card{background:var(--white);border:2px solid var(--ink);border-radius:12px;padding:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.card h3{font-size:1.5rem}
+.card .meta{font-size:.95rem;color:#4a5080}
+.card .prize{margin-top:auto;font-weight:700;background:var(--sun);align-self:flex-start;padding:.15rem .6rem;border-radius:6px}
+.card[hidden]{display:none}
+
+/* Schedule */
+.schedule{background:var(--white);border-block:2px solid var(--ink)}
+.timeline{list-style:none;border-left:4px solid var(--cobalt);margin-left:.5rem}
+.timeline li{padding:0 0 1.6rem 1.5rem;position:relative}
+.timeline li::before{content:"";position:absolute;left:-12px;top:.45rem;width:20px;height:20px;background:var(--sun);border:3px solid var(--ink);border-radius:50%}
+.timeline h3{font-size:1.15rem;font-family:var(--body);font-weight:700;letter-spacing:0}
+.timeline .day{font-family:var(--display);font-size:1.6rem;font-weight:800;margin:1rem 0 1rem 1.5rem}
+
+/* Register */
+.reg{display:grid;gap:2rem;grid-template-columns:1fr 1fr;align-items:start}
+form{background:var(--white);border:2px solid var(--ink);border-radius:12px;padding:1.5rem;display:grid;gap:1rem;box-shadow:6px 6px 0 var(--ink)}
+label{display:grid;gap:.3rem;font-weight:500}
+input,select{font:inherit;padding:.65rem .8rem;border:2px solid var(--ink);border-radius:8px;background:var(--paper)}
+#msg{font-weight:700;color:var(--cobalt);min-height:1.5rem}
+
+footer{background:var(--ink);color:var(--paper);padding:2.5rem 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--sun)}
+
+.nav-right{display:flex;gap:.6rem;align-items:center}
+nav .btn{padding:.5rem 1.1rem;box-shadow:3px 3px 0 var(--ink)}
+.menu{display:none;font-size:1.4rem;line-height:1;padding:.4rem .7rem;border:2px solid var(--ink);border-radius:8px;background:var(--white);cursor:pointer}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
+.code{background:var(--ink);color:#dfe4ff;border:2px solid var(--white);border-radius:12px;box-shadow:8px 8px 0 var(--sun);overflow:hidden;transform:rotate(1.5deg)}
+.code .bar{display:flex;align-items:center;gap:.4rem;padding:.6rem .9rem;border-bottom:1px solid rgba(255,255,255,.2);font-size:.85rem}
+.code .bar i{width:11px;height:11px;border-radius:50%;background:var(--sun)}
+.code .bar span{margin-left:auto;opacity:.7}
+.code pre{padding:1.1rem;font-family:Consolas,'Courier New',monospace;font-size:.95rem;line-height:1.7;overflow-x:auto}
+.k{color:#8fa0ff}.s{color:var(--sun)}
+.stats{background:var(--sun);border-bottom:2px solid var(--ink)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-block:1.5rem;text-align:center}
+.stats strong{display:block;font-family:var(--display);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1}
+.stats span{font-size:.95rem}
+.ico{width:3rem;height:3rem;display:grid;place-items:center;font-size:1.5rem;background:var(--mist);border:2px solid var(--ink);border-radius:10px}
+.card{transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:2.5rem}
+  .code{transform:none;max-width:26rem}
+}
+@media(max-width:760px){
+  nav{flex-wrap:wrap}
+  .menu{display:block}
+  nav ul{display:none;flex-direction:column;gap:0;width:100%;order:3;padding-top:.5rem}
+  nav ul.open{display:flex}
+  nav ul a{display:block;padding:.7rem 0;border-top:1px solid var(--mist)}
+  .reg{grid-template-columns:1fr}
+  section{padding:3.2rem 0}
+  .hero{padding:2.5rem 0}
+  .hero .actions .btn{flex:1;text-align:center}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.5rem}
+  .tab{white-space:nowrap}
+  footer .wrap{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top">TechNova</a>
+    <ul>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn alt" href="#register">Register now</a>
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+      <h1>TechNova <span>2026</span></h1>
+      <p>Two days of hackathons, robotics, coding contests and talks at [Your College Name]. Build something, win something, meet people who like building things.</p>
+      <div class="actions">
+        <a class="btn alt" href="#register">Register now</a>
+        <a class="btn" href="#events">See events</a>
+      </div>
+      <p class="when">20–21 March 2027 · [Your College Name], [City]</p>
+      <div class="countdown" role="timer" aria-label="Time until the fest starts">
+        <div><strong id="d">0</strong><small>days</small></div>
+        <div><strong id="h">0</strong><small>hours</small></div>
+        <div><strong id="m">0</strong><small>minutes</small></div>
+        <div><strong id="s">0</strong><small>seconds</small></div>
+      </div>
+      </div>
+      <aside class="code" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>technova.js</span></div>
+<pre><code><span class="k">const</span> fest = {
+  name: <span class="s">"TechNova"</span>,
+  days: 2,
+  events: 6,
+  prizes: <span class="s">"&#8377;1,20,000"</span>,
+  you: <span class="s">"invited"</span>
+};
+
+fest.<span class="k">register</span>(you);</code></pre>
+      </aside>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div><strong>500+</strong><span>participants</span></div>
+      <div><strong>6</strong><span>events</span></div>
+      <div><strong>&#8377;1.2L</strong><span>prize pool</span></div>
+      <div><strong>30+</strong><span>colleges</span></div>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <section id="events">
+    <div class="wrap">
+      <h2>Pick your event</h2>
+      <div class="tabs" role="group" aria-label="Filter events">
+        <button class="tab" data-f="all" aria-pressed="true">All</button>
+        <button class="tab" data-f="coding" aria-pressed="false">Coding</button>
+        <button class="tab" data-f="hardware" aria-pressed="false">Hardware</button>
+        <button class="tab" data-f="fun" aria-pressed="false">Fun</button>
+      </div>
+      <div class="grid">
+        <article class="card" data-c="coding">
+          <span class="ico" aria-hidden="true">💻</span>
+          <h3>24-hour Hackathon</h3>
+          <p class="meta">Teams of 2–4 · Day 1, 10:00 AM</p>
+          <p>Build a working product around a theme revealed at the start.</p>
+          <span class="prize">Prize pool ₹50,000</span>
+        </article>
+        <article class="card" data-c="coding">
+          <span class="ico" aria-hidden="true">⚡</span>
+          <h3>Code Sprint</h3>
+          <p class="meta">Solo · Day 1, 2:00 PM</p>
+          <p>Solve algorithm problems against the clock on an online judge.</p>
+          <span class="prize">Prize pool ₹15,000</span>
+        </article>
+        <article class="card" data-c="hardware">
+          <span class="ico" aria-hidden="true">🤖</span>
+          <h3>Robo Race</h3>
+          <p class="meta">Teams of 2–3 · Day 2, 11:00 AM</p>
+          <p>Bring a line-following bot and beat the track record.</p>
+          <span class="prize">Prize pool ₹25,000</span>
+        </article>
+        <article class="card" data-c="hardware">
+          <span class="ico" aria-hidden="true">🔧</span>
+          <h3>Circuit Debug</h3>
+          <p class="meta">Solo · Day 2, 1:00 PM</p>
+          <p>Find and fix the faults in a broken circuit before time runs out.</p>
+          <span class="prize">Prize pool ₹8,000</span>
+        </article>
+        <article class="card" data-c="fun">
+          <span class="ico" aria-hidden="true">🧠</span>
+          <h3>Tech Quiz</h3>
+          <p class="meta">Teams of 2 · Day 2, 3:00 PM</p>
+          <p>Questions on gadgets, internet history, AI and open source.</p>
+          <span class="prize">Prize pool ₹10,000</span>
+        </article>
+        <article class="card" data-c="fun">
+          <span class="ico" aria-hidden="true">🎮</span>
+          <h3>Gaming Arena</h3>
+          <p class="meta">Solo · Both days</p>
+          <p>Knockout tournament. Games are announced one week before the fest.</p>
+          <span class="prize">Prize pool ₹12,000</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule" class="schedule">
+    <div class="wrap">
+      <h2>Schedule</h2>
+      <p class="day">Day 1: 20 March</p>
+      <ol class="timeline">
+        <li><h3>9:00 AM · Check-in and opening ceremony</h3><p>Main auditorium</p></li>
+        <li><h3>10:00 AM · Hackathon starts</h3><p>Computer Lab 1 and 2</p></li>
+        <li><h3>2:00 PM · Code Sprint</h3><p>Computer Lab 3</p></li>
+        <li><h3>5:00 PM · Guest talk</h3><p>[Speaker name], [Company]</p></li>
+      </ol>
+      <p class="day">Day 2: 21 March</p>
+      <ol class="timeline">
+        <li><h3>10:00 AM · Hackathon demos</h3><p>Main auditorium</p></li>
+        <li><h3>11:00 AM · Robo Race</h3><p>Ground floor arena</p></li>
+        <li><h3>3:00 PM · Tech Quiz</h3><p>Seminar hall</p></li>
+        <li><h3>5:30 PM · Prize distribution</h3><p>Main auditorium</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register">
+    <div class="wrap reg">
+      <div>
+        <h2>Save your seat</h2>
+        <p>Registration is free for students of [Your College Name] and ₹200 for other colleges. You can register for more than one event.</p>
+        <p style="margin-top:1rem">Registration closes on 10 March 2027.</p>
+      </div>
+      <form id="regForm">
+        <label>Full name <input type="text" name="name" required autocomplete="name"></label>
+        <label>Email <input type="email" name="email" required autocomplete="email"></label>
+        <label>College <input type="text" name="college" required></label>
+        <label>Event
+          <select name="event" required>
+            <option value="">Choose an event</option>
+            <option>24-hour Hackathon</option>
+            <option>Code Sprint</option>
+            <option>Robo Race</option>
+            <option>Circuit Debug</option>
+            <option>Tech Quiz</option>
+            <option>Gaming Arena</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Register</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <strong>TechNova 2026</strong><br>
+      [Your College Name], [City]
+    </div>
+    <div>
+      Email: <a href="mailto:technova@yourcollege.edu">technova@yourcollege.edu</a><br>
+      Phone: +91 00000 00000
+    </div>
+    <div>© 2026 TechNova Organizing Committee</div>
+  </div>
+</footer>
+
+<script>
+// Change this date to your fest's start time
+const festDate = new Date('2027-03-20T09:00:00');
+
+function tick(){
+  const diff = Math.max(0, festDate - new Date());
+  const set = (id, v) => document.getElementById(id).textContent = v;
+  set('d', Math.floor(diff / 864e5));
+  set('h', Math.floor(diff / 36e5) % 24);
+  set('m', Math.floor(diff / 6e4) % 60);
+  set('s', Math.floor(diff / 1e3) % 60);
+}
+tick(); setInterval(tick, 1000);
+
+// Mobile menu
+const menuBtn = document.querySelector('.menu'), menu = document.getElementById('menu');
+menuBtn.addEventListener('click', () => {
+  menuBtn.setAttribute('aria-expanded', menu.classList.toggle('open'));
+});
+menu.addEventListener('click', e => {
+  if (e.target.tagName === 'A') { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }
+});
+
+// Event filter
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-pressed', t === tab));
+    document.querySelectorAll('.card').forEach(c => {
+      c.hidden = tab.dataset.f !== 'all' && c.dataset.c !== tab.dataset.f;
+    });
+  });
+});
+
+// Registration form (demo only: connect to your backend or Google Form)
+document.getElementById('regForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = e.target.name.value.trim();
+  document.getElementById('msg').textContent = 'Thanks, ' + name + '! You’re registered. Check your email for details.';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
